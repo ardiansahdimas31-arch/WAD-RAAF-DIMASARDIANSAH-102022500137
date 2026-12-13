@@ -8,6 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 class Lapangan extends Model
 {
     use HasFactory;
-    
-    protected $guarded = []; 
+
+    protected $table = 'lapangans';
+
+    protected $fillable = [
+        'nama',
+        'kategori',
+        'jenis',
+        'panjang',
+        'lebar',
+        'status',
+    ];
 }

@@ -9,22 +9,24 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
-        return view('login');
+        return view('auth.login');
     }
 
-    public function prosesLogin(Request $request)
+    public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required'
+            'email' => ['required', 'email'],
+            'password' => ['required'],
         ]);
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->intended('/');
+            return redirect()->route('lapangan.index')->with('success', 'Berhasil login.');
         }
 
-        return back()->withErrors(['email' => 'Email atau password salah!']);
+        return back()
+            ->withErrors(['email' => 'Email atau password tidak sesuai.'])
+            ->onlyInput('email');
     }
 
     public function logout(Request $request)
@@ -32,6 +34,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect('/login');
+
+        return redirect()->route('login')->with('success', 'Anda telah logout.');
     }
 }

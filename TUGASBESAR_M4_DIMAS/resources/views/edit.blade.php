@@ -3,72 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Lapangan</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Edit Lapangan - Sistem Venues</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { background-color: #f8f9fa; }
-        .topbar { background: linear-gradient(90deg, #800080, #ff00ff); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        body {
+            background-color: #FAF6F0;
+            color: #2B1E1A;
+        }
+        .navbar-venue {
+            background-color: #2B1E1A;
+        }
+        .panel-box {
+            background-color: #FFFFFF;
+            border: 1px solid #E6DDD2;
+            border-radius: 14px;
+            padding: 24px;
+        }
+        .btn-venue {
+            background-color: #2B1E1A;
+            color: #FAF6F0;
+            border: none;
+        }
+        .btn-venue:hover {
+            background-color: #412F29;
+            color: #FAF6F0;
+        }
     </style>
 </head>
-<body class="d-flex flex-column min-vh-100">
-    <header class="topbar p-3 mb-4 text-center text-white">
-        <h2 class="fw-bold m-0 text-uppercase">Sistem Manajemen Venue</h2>
-    </header>
+<body>
+    <nav class="navbar navbar-venue px-4 py-3 mb-4">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="{{ route('lapangan.index') }}" class="navbar-brand text-white fw-bold mb-0 text-decoration-none">
+                Sistem Manajemen Venues
+            </a>
+            <form action="{{ route('logout') }}" method="POST" class="d-inline m-0">
+                @csrf
+                <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+            </form>
+        </div>
+    </nav>
 
-    <div class="container my-4 flex-grow-1 d-flex justify-content-center"> 
-        <div class="col-lg-6">
-            <div class="card shadow-sm border-0 rounded-3">
-                <div class="card-body p-4">
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h4 class="fw-bold text-dark m-0">Edit Data Lapangan</h4>
-                        <a href="/" class="btn btn-secondary btn-sm fw-bold">Kembali</a>
-                    </div>
-                    
-                    <form action="/update/{{ $lapangan->id }}" method="POST">
-                        @csrf
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold text-muted small">Nama Lapangan</label>
-                            <input type="text" name="nama" class="form-control" value="{{ $lapangan->nama }}" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold text-muted small">Kategori Area</label>
-                            <select name="kategori" class="form-select" required>
-                                <option value="Indoor" {{ $lapangan->kategori == 'Indoor' ? 'selected' : '' }}>Indoor</option>
-                                <option value="Outdoor" {{ $lapangan->kategori == 'Outdoor' ? 'selected' : '' }}>Outdoor</option>
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold text-muted small">Jenis Lantai</label>
-                            <select name="jenis" class="form-select" required>
-                                <option value="Sintetis" {{ $lapangan->jenis == 'Sintetis' ? 'selected' : '' }}>Rumput Sintetis</option>
-                                <option value="Vinyl" {{ $lapangan->jenis == 'Vinyl' ? 'selected' : '' }}>Lantai Vinyl</option>
-                                <option value="Alami" {{ $lapangan->jenis == 'Alami' ? 'selected' : '' }}>Rumput Alami</option>
-                                <option value="Interlock" {{ $lapangan->jenis == 'Interlock' ? 'selected' : '' }}>Interlock / Matras</option>
-                            </select>
-                        </div>
-                        <div class="row g-2 mb-3">
-                            <div class="col-6">
-                                <label class="form-label fw-semibold text-muted small">Panjang (Meter)</label>
-                                <input type="number" name="panjang" class="form-control" value="{{ $lapangan->panjang }}" required>
-                            </div>
-                            <div class="col-6">
-                                <label class="form-label fw-semibold text-muted small">Lebar (Meter)</label>
-                                <input type="number" name="lebar" class="form-control" value="{{ $lapangan->lebar }}" required>
-                            </div>
-                        </div>
-                        <div class="mb-4">
-                            <label class="form-label d-block fw-semibold text-muted small mb-2">Status Fisik</label>
-                            <div class="btn-group w-100" role="group">
-                                <input type="radio" class="btn-check" name="status" id="statusBaik" value="Baik" {{ $lapangan->status == 'Baik' ? 'checked' : '' }} required>
-                                <label class="btn btn-outline-success py-2 fw-semibold" for="statusBaik">Baik</label>
-                                <input type="radio" class="btn-check" name="status" id="statusRawat" value="Perawatan" {{ $lapangan->status == 'Perawatan' ? 'checked' : '' }}>
-                                <label class="btn btn-outline-warning py-2 fw-semibold" for="statusRawat">Perawatan</label>
-                            </div>
-                        </div>
-                        <button type="submit" class="btn btn-lg w-100 text-white fw-bold py-3" style="background: linear-gradient(90deg, #800080, #ff00ff); border: none;">Update Data</button>
-                    </form>
+    <div class="container pb-5">
+        <div class="panel-box mx-auto" style="max-width: 720px;">
+            <h5 class="fw-bold mb-3">Edit Data Lapangan</h5>
+
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <ul class="mb-0 small">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
                 </div>
-            </div>
+            @endif
+
+            <form action="{{ route('lapangan.update', $lapangan->id) }}" method="POST">
+                @csrf
+                @method('PUT')
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="nama" class="form-label small fw-semibold">Nama Lapangan</label>
+                        <input id="nama" type="text" name="nama" value="{{ old('nama', $lapangan->nama) }}" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="kategori" class="form-label small fw-semibold">Kategori</label>
+                        <select id="kategori" name="kategori" class="form-select" required>
+                            <option value="Indoor" {{ old('kategori', $lapangan->kategori) === 'Indoor' ? 'selected' : '' }}>Indoor</option>
+                            <option value="Outdoor" {{ old('kategori', $lapangan->kategori) === 'Outdoor' ? 'selected' : '' }}>Outdoor</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="jenis" class="form-label small fw-semibold">Jenis Lapangan</label>
+                        <input id="jenis" type="text" name="jenis" value="{{ old('jenis', $lapangan->jenis) }}" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="status" class="form-label small fw-semibold">Status</label>
+                        <select id="status" name="status" class="form-select" required>
+                            <option value="Tersedia" {{ old('status', $lapangan->status) === 'Tersedia' ? 'selected' : '' }}>Tersedia</option>
+                            <option value="Perbaikan" {{ old('status', $lapangan->status) === 'Perbaikan' ? 'selected' : '' }}>Perbaikan</option>
+                            <option value="Tidak Aktif" {{ old('status', $lapangan->status) === 'Tidak Aktif' ? 'selected' : '' }}>Tidak Aktif</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="panjang" class="form-label small fw-semibold">Panjang (m)</label>
+                        <input id="panjang" type="number" step="0.01" name="panjang" value="{{ old('panjang', $lapangan->panjang) }}" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="lebar" class="form-label small fw-semibold">Lebar (m)</label>
+                        <input id="lebar" type="number" step="0.01" name="lebar" value="{{ old('lebar', $lapangan->lebar) }}" class="form-control" required>
+                    </div>
+
+                    <div class="col-12 d-flex gap-2 mt-2">
+                        <button type="submit" class="btn btn-venue px-4 py-2 fw-semibold">Simpan Perubahan</button>
+                        <a href="{{ route('lapangan.index') }}" class="btn btn-outline-secondary px-4 py-2">Batal</a>
+                    </div>
+                </div>
+            </form>
         </div>
     </div>
 </body>

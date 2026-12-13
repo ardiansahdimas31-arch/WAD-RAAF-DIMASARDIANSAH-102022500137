@@ -6,26 +6,16 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-       Schema::create('lapangans', function (Blueprint $table) {
-        $table->id();
-        $table->string('nama');
-        $table->string('kategori'); // Untuk Indoor/Outdoor
-        $table->string('jenis');    // Untuk Sintetis, Vinyl, dll
-        $table->integer('panjang'); // Angka ukuran meter
-        $table->integer('lebar');   // Angka ukuran meter
-        $table->string('status');   // Untuk Baik/Perawatan
-        $table->timestamps();
-    });
+        Schema::create('lapangans', function (Blueprint $table) {
+            $table->id();$table->string('nama');
+            $table->string('kategori');$table->string('jenis');
+            $table->decimal('panjang', 8, 2);$table->decimal('lebar', 8, 2);
+            $table->string('status')->default('Tersedia');$table->timestamps();
+        });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('lapangans');

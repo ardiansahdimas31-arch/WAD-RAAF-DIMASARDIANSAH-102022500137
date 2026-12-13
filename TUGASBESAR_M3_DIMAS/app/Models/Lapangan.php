@@ -9,6 +9,5 @@ class Lapangan extends Model
 {
     use HasFactory;
     
-    // Tambahkan baris ini agar semua kolom bisa diisi data:
     protected $guarded = []; 
 }

@@ -16,8 +16,22 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 
-    <header class="topbar p-3 mb-4 text-center text-white">
-        <h2 class="fw-bold m-0 text-uppercase" style="letter-spacing: 2px;">Sistem Manajemen Venue</h2>
+    <header class="topbar p-3 mb-4 text-white d-flex justify-content-between align-items-center px-4">
+        <h3 class="fw-bold m-0 text-uppercase" style="letter-spacing: 1px;">Manajemen Venue</h3>
+        
+        <!-- Bagian ini akan menampilkan Nama, Role, dan Tombol Logout -->
+        <div class="d-flex align-items-center gap-3">
+            <div class="text-end d-none d-md-block">
+                <div class="fw-bold fs-6">{{ auth()->user()->name }}</div>
+                <div class="badge bg-light text-dark text-uppercase" style="font-size: 0.7rem;">
+                    Role: {{ auth()->user()->role }}
+                </div>
+            </div>
+            <form action="{{ route('logout') }}" method="POST" class="m-0">
+                @csrf
+                <button type="submit" class="btn btn-danger btn-sm fw-bold shadow-sm">Logout</button>
+            </form>
+        </div>
     </header>
 
     <div class="container my-4 flex-grow-1"> 
@@ -32,7 +46,7 @@
                             <li class="nav-item"><a class="nav-link py-2 px-4 rounded-3 fw-semibold" href="/outdoor">Outdoor</a></li>
                         </ul>
                         <div class="table-responsive">
-                            <table class="table table-hover align-middle">
+                            <table class="table table-striped table-hover align-middle">
                                 <thead class="table-dark">
                                     <tr>
                                         <th class="py-3 ps-3" style="width: 5%">No</th>
@@ -42,7 +56,7 @@
                                         <th class="py-3">Panjang</th>
                                         <th class="py-3">Lebar</th>
                                         <th class="py-3 ps-3">Status</th>
-                                        <th class="py-3 text-center">Edit</th>
+                                        <th class="py-3 text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -59,15 +73,16 @@
                                             <td>{{ $row->panjang }} M</td>
                                             <td>{{ $row->lebar }} M</td>
                                             <td><span class='badge rounded-pill px-3 py-2 {{ $status_class }}'>{{ $badge_text }}</span></td>
-                                            <!-- Ini adalah kolom tombol Edit dan Hapus -->
                                             <td class="text-center">
                                                 <a href="/edit/{{ $row->id }}" class="btn btn-sm btn-warning fw-bold text-dark">Edit</a>
-                                                <a href="/hapus/{{ $row->id }}" class="btn btn-sm btn-danger fw-bold" onclick="return confirm('Yakin ingin menghapus lapangan ini?')">Hapus</a>
+                                                
+                                                @if(auth()->user()->role === 'admin')
+                                                    <a href="/hapus/{{ $row->id }}" class="btn btn-sm btn-danger fw-bold" onclick="return confirm('Yakin ingin menghapus lapangan ini?')">Hapus</a>
+                                                @endif
                                             </td>
                                         </tr>
                                     @empty
-                                        <!-- Perhatikan: colspan diubah menjadi 8 -->
-                                        <tr><td colspan='8' class='text-center text-muted py-4'>Tidak ada data lapangan.</td></tr>
+                                        <tr><td colspan='8' class='text-center text-muted py-4'>Tidak ada data lapangan Indoor.</td></tr>
                                     @endforelse
                                 </tbody>
                             </table>
